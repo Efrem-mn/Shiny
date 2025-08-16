@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shiny Text</title>
+  <style>
+    body {
+      background-color: #111;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .shiny-text {
+      position: relative;
+      display: inline-block;
+      font-size: 3em;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(
+        120deg,
+        #ffffff 0%,
+        #ffffff 40%,
+        #ffcc00 50%,
+        #ffffff 60%,
+        #ffffff 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine var(--shine-speed, 5s) linear infinite;
+    }
+
+    .shiny-text.disabled {
+      animation: none;
+      background: none;
+      -webkit-text-fill-color: #ccc;
+    }
+
+    @keyframes shine {
+      from {
+        background-position: 200% center;
+      }
+      to {
+        background-position: 0% center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Normal shiny text -->
+<div class="shiny-text" style="--shine-speed: 4s;">
+  Shiny Text Animation
+</div>
+
+<!-- Disabled shiny text (static) -->
+<!--
+<div class="shiny-text disabled">
+  Static Text
+</div>
+-->
+<script>
+  const shiny = document.querySelector('.shiny-text');
+  shiny.style.setProperty('--shine-speed', '2s');
+</script>
+
+</body>
+</html>
